@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cafe Item Details</title>
+</head>
+
+<body>
+
+    <h1>Cafe Item Details</h1>
+
+    <h2>{{ object.name }}</h2>
+
+    <p>
+        Description: {{ object.description }}
+    </p>
+
+    <p>
+        Price: {{ object.price }}
+    </p>
+
+    <p>
+        Category: {{ object.category }}
+    </p>
+
+    <a href="{% url 'cafe_list' %}">
+        Back to Menu
+    </a>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        margin: 30px;
+    }
+
+    h1, h2 {
+        color: #333;
+    }
+
+    a {
+        text-decoration: none;
+        color: blue;
+        margin-right: 15px;
+    }
+
+    button {
+        background-color: green;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    input, select, textarea {
+        padding: 8px;
+        margin: 5px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    hr {
+        border: 1px solid #ddd;
+    }
+</style>
+
+</body>
+</html>

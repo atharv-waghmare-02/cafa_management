@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cafe Management</title>
+</head>
+
+<body>
+
+    <h1>Welcome to Cafe Management</h1>
+
+    <a href="{% url 'cafe_add' %}">
+        Add New Item
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'category_add' %}">
+        Add New Category
+    </a>
+
+    <hr>
+
+    <h2>Cafe Menu</h2>
+
+    {% for cafe in cafes %}
+
+        <h3>
+            <a href="{% url 'cafe_detail' cafe.pk %}">
+                {{ cafe.name }}
+            </a>
+        </h3>
+
+        <p>Description: {{ cafe.description }}</p>
+
+        <p>Price: ₹{{ cafe.price }}</p>
+
+        <p>Category: {{ cafe.category }}</p>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No items available.</p>
+
+    {% endfor %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        margin: 30px;
+    }
+
+    h1, h2 {
+        color: #333;
+    }
+
+    a {
+        text-decoration: none;
+        color: blue;
+        margin-right: 15px;
+    }
+
+    button {
+        background-color: green;
+        color: white;
+        padding: 8px 15px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    input, select, textarea {
+        padding: 8px;
+        margin: 5px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    hr {
+        border: 1px solid #ddd;
+    }
+</style>
+
+</body>
+</html>
